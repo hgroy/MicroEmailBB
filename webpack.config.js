@@ -4,13 +4,14 @@ const path = require("path");
 
 module.exports = {
   entry: "./src/index",
-  mode: "development",
+  mode: "production",
+  output: {
+    publicPath: "auto",
+    clean: true,
+  },
   devServer: {
     static: path.join(__dirname, "dist"),
     port: 3007,
-  },
-  output: {
-    publicPath: "auto",
   },
   module: {
     rules: [
@@ -18,11 +19,8 @@ module.exports = {
         test: /\.jsx?$/,
         loader: "babel-loader",
         exclude: /node_modules/,
-        options: {
-          presets: ["@babel/preset-react"],
-        },
+        options: { presets: ["@babel/preset-react"] },
       },
-  
     ],
   },
   plugins: [
@@ -32,9 +30,6 @@ module.exports = {
       exposes: {
         "./Email": "./src/App",
       },
-      remotes: {
-        hostapp: "hostapp@http://localhost:3005/remoteEntry.js"
-        },
       shared: { react: { singleton: true }, "react-dom": { singleton: true } },
     }),
     new HtmlWebpackPlugin({
